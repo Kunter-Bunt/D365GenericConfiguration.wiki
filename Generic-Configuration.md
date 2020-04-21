@@ -7,3 +7,4 @@ For administration purposes you should also include a help text. What does this 
 
 At last you can also set the type to enable validation on the value and help resolving the values to something different than string. More on that in the section "Validation".
 
+[[images/entity.png]]
