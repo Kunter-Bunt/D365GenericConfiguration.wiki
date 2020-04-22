@@ -1,4 +1,4 @@
-For the frontend, the solution provides a Javascript webresource, that can be used from other webresources by declaring a webresource dependency and the calling the enclosed functions. The functions take the key to retrieve as first argument and return a promise.
+For the frontend, the solution provides a Javascript webresource that can be used from other webresources by declaring a webresource dependency and the calling the enclosed functions. The functions take the key to retrieve as first argument and return a promise.
 
 ### Default Values
 As second argument all functions take a default value that will be returned if the key is not present or not parseable. This shall be used to prevent problems with unconfigured features on the target instance.
@@ -8,7 +8,16 @@ As third argument all functions take an object implementing the Storage Interfac
 This storage will be used to cache configurations in, if you dont want caching of configuration, pass null or undefined as third parameter. Also be careful with window.localStorage, you will need to implement a way to clear the configurations from localStorage to keep your users browser responding to configuration changes.
 
 ### Sample
+This simple example calls for a configuration key "x", has null as default and uses sessionStorage as cache. It then prints the result to the the console.  
+`GenericConfigurationReader.GetString("x", null, window.sessionStorage).then((value) => console.log(value));`
 
+Contrary to the fist example here a number is printed to the console and localStorage captures the retrieved value beyond the user closing his browser.  
+`GenericConfigurationReader.GetNumber("num", null, window.localStorage).then((res) => console.log(res));`
+
+In this example a JSON key is deserialized as object, if this fails, the default object in the second parameter will be used for further code. Caching is disabled in this example.  
+`GenericConfigurationReader.GetObject("json", {"x": true}, null).then((res) => console.log(res));`
+
+[[images/jsdal.png]]
 
 ## Reference
 The webresource has the unique name mwo_/GenericConfigurationReader.js. 
@@ -23,7 +32,7 @@ All functions retun a promise, either resolving to the value of the configuratio
 GetString returns the string value stored in mwo_value in the promise.
 
 #### GenericConfigurationReader.GetNum(string, string, Storage)
-GetString returns the value stored in mwo_value casted as float in the promise.
+GetString returns the value stored in mwo_value casted as number in the promise.
 
 #### GenericConfigurationReader.GetBool(string, string, Storage)
 GetString returns the value stored in mwo_value casted as boolean in the promise.
