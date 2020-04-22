@@ -1,0 +1,35 @@
+For the frontend, the solution provides a Javascript webresource, that can be used from other webresources by declaring a webresource dependency and the calling the enclosed functions. The functions take the key to retrieve as first argument and return a promise.
+
+### Default Values
+As second argument all functions take a default value that will be returned if the key is not present or not parseable. This shall be used to prevent problems with unconfigured features on the target instance.
+
+### Storage
+As third argument all functions take an object implementing the Storage Interface. Usually that will either be window.sessionStorage or window.localStorage.  
+This storage will be used to cache configurations in, if you dont want caching of configuration, pass null or undefined as third parameter. Also be careful with window.localStorage, you will need to implement a way to clear the configurations from localStorage to keep your users browser responding to configuration changes.
+
+### Sample
+
+
+## Reference
+The webresource has the unique name mwo_/GenericConfigurationReader.js. 
+All functions take 3 arguments
+1. The key you want to retrieve as string.
+2. A default value, that will be returned if something fails or is not present.
+3. A storage that will be used as cache. Can be null or undefined if caching is unwanted.
+
+All functions retun a promise, either resolving to the value of the configuration or the given default value. 
+
+#### GenericConfigurationReader.GetString(string, string, Storage)
+GetString returns the string value stored in mwo_value in the promise.
+
+#### GenericConfigurationReader.GetNum(string, string, Storage)
+GetString returns the value stored in mwo_value casted as float in the promise.
+
+#### GenericConfigurationReader.GetBool(string, string, Storage)
+GetString returns the value stored in mwo_value casted as boolean in the promise.
+
+#### GenericConfigurationReader.GetList(string, string, Storage)
+GetString returns the value stored in mwo_value as list split by the delimiter, specified by mwo_type in the promise.
+
+#### GenericConfigurationReader.GetObject(string, string, Storage)
+GetString returns the value stored in mwo_value as object, parsed by JSON.parse or the DOMParser based on mwo_type in the promise.
