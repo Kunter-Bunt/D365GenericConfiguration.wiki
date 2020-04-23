@@ -24,21 +24,21 @@ The webresource has the unique name mwo_/GenericConfigurationReader.js.
 All functions take 3 arguments
 1. The key you want to retrieve as string.
 2. A default value, that will be returned if something fails or is not present.
-3. A storage that will be used as cache. Can be null or undefined if caching is unwanted.
+3. A storage that will be used as cache. Can be null or undefined if caching is not wanted.
 
 All functions retun a promise, either resolving to the value of the configuration or the given default value. 
 
 #### GenericConfigurationReader.GetString(string, string, Storage)
 GetString returns the string value stored in mwo_value in the promise.
 
-#### GenericConfigurationReader.GetNum(string, string, Storage)
+#### GenericConfigurationReader.GetNumber(string, Number, Storage)
 GetString returns the value stored in mwo_value casted as number in the promise.
 
-#### GenericConfigurationReader.GetBool(string, string, Storage)
+#### GenericConfigurationReader.GetBool(string, Boolean, Storage)
 GetString returns the value stored in mwo_value casted as boolean in the promise.
 
-#### GenericConfigurationReader.GetList(string, string, Storage)
+#### GenericConfigurationReader.GetList(string, List\<string>, Storage)
 GetString returns the value stored in mwo_value as list split by the delimiter, specified by mwo_type in the promise.
 
-#### GenericConfigurationReader.GetObject(string, string, Storage)
+#### GenericConfigurationReader.GetObject(string, object, Storage)
 GetString returns the value stored in mwo_value as object, parsed by JSON.parse or the DOMParser based on mwo_type in the promise.
