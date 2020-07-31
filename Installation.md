@@ -14,6 +14,7 @@ project to yours and use ILMerge (ILMerge is not MS supported!) or you just copy
 [CacheManger](https://github.com/Kunter-Bunt/D365GenericConfiguration/blob/master/Source/GenericConfiguration/mwo.GenericConfiguration.DAL/CacheManager.cs) and 
 [GenericConfigurationReader](https://github.com/Kunter-Bunt/D365GenericConfiguration/blob/master/Source/GenericConfiguration/mwo.GenericConfiguration.DAL/GenericConfigurationReader.cs) Classes to you project and then adapt the GenericConfigurationReader to your own ServiceContext.  
 Sadly, while the later option is the supported way, it puts work on those trying to use the Generic Configuration and also requires some understanding of the GenericConfigurationReader class that ideally should not be necessary. I will happily take advice on how to improve the situation here.
+EDIT: A better solution could be achieved by migrating mwo.GenericConfiguration.DAL to a .NET Shared Project and then packing a NuGet from that. The result could then be integrated by simply including the NuGet to your project, no ILMerge would be required as Shared Projects are compiled as part of the referencing project. This is on my TODO.
 
 ### Customizing
 If you want to customize the solution itself for example with new roles, a configuration hierarchy, or ... import the also provided [unmanaged solution](https://github.com/Kunter-Bunt/D365GenericConfiguration/blob/master/GenericConfiguration_1_0_0_0.zip) to your development environment and export a managed solution from there. 
